@@ -1,0 +1,62 @@
+%% piuma.sty - the Piuma fonts for LuaLaTeX and XeLaTeX
+%% Copyright 2026 Filippo Merlo. https://github.com/Crisis82/piuma
+%% This package is released under the LaTeX Project Public License 1.3c;
+%% the fonts under the SIL Open Font License 1.1.
+%%
+%%   \usepackage{piuma}                  text in Piuma ExtraLight (bold: Medium), maths in Piuma Math
+%%   \usepackage[math=false]{piuma}      text only
+%%   \usepackage[path=fonts/]{piuma}     fonts from a folder instead of installed ones
+%%   \usepackage[math-style=ISO]{piuma}  any other option goes to unicode-math
+\NeedsTeXFormat{LaTeX2e}[2022-11-01]
+\ProvidesPackage{piuma}[2026/12/12 v1.000 Piuma fonts]
+\RequirePackage{iftex}
+\ifTUTeX\else
+  \PackageError{piuma}{Piuma needs LuaLaTeX or XeLaTeX}{Compile with lualatex or xelatex.}
+\fi
+
+\def\piuma@path{}
+\def\piuma@umopts{}
+\newif\ifpiuma@math \piuma@mathtrue
+\DeclareKeys[piuma]{
+  path.store   = \piuma@path,
+  math.if      = piuma@math,
+  unknown.code = \edef\piuma@umopts{\piuma@umopts,\CurrentOption},
+}
+\ProcessKeyOptions[piuma]
+
+% text
+\RequirePackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Piuma}[
+  Path           = \piuma@path,
+  Extension      = .otf,
+  UprightFont    = *-ExtraLight,
+  ItalicFont     = *-ExtraLightItalic,
+  BoldFont       = *-Medium,
+  BoldItalicFont = *-MediumItalic,
+  SmallCapsFeatures = {Letters=SmallCaps},
+]
+\setsansfont{Piuma}[
+  Path           = \piuma@path,
+  Extension      = .otf,
+  UprightFont    = *-ExtraLight,
+  ItalicFont     = *-ExtraLightItalic,
+  BoldFont       = *-Medium,
+  BoldItalicFont = *-MediumItalic,
+]
+\renewcommand*{\familydefault}{\sfdefault}
+
+% maths
+\ifpiuma@math
+  \RequirePackage{amsmath}
+  \expandafter\PassOptionsToPackage\expandafter{\piuma@umopts}{unicode-math}
+  \RequirePackage{unicode-math}
+  \setmathfont{PiumaMath-ExtraLight.otf}[Path = \piuma@path]
+  \setmathfont{PiumaMath-Medium.otf}[Path = \piuma@path, version = bold]
+  % one script alphabet: \mathscr gives the \mathcal letters
+  \AtBeginDocument{\let\mathscr\mathcal}
+  % \emptyset is the tall slashed zero, \varnothing the round one
+  \newfontface\piuma@empty{PiumaMath-ExtraLight.otf}[Path = \piuma@path, CharacterVariant = 1]
+  \AtBeginDocument{\DeclareRobustCommand{\emptyset}{\mathord{\text{\piuma@empty\symbol{"2205}}}}}
+\fi
+\endinput

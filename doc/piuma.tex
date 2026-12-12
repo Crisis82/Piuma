@@ -1,0 +1,110 @@
+% piuma.tex - the Piuma manual. Compile with: lualatex piuma.tex
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=2.6cm]{geometry}
+\usepackage{piuma}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\newfontface\piumathin{Piuma-Thin.otf}
+\newcommand\piumaversion{1.000}
+
+\begin{document}
+
+{\piumathin\fontsize{56}{60}\selectfont Piuma}
+
+\vspace{0.4em}
+{\large A light sans serif for text and maths}\\
+Filippo Merlo \quad·\quad version \piumaversion \quad·\quad \url{https://github.com/Crisis82/piuma}
+
+\section*{About}
+Piuma is a light, geometric sans serif made for reading.
+It started from \href{https://github.com/Outfitio/Outfit-Fonts}{Outfit} by Rodrigo Fuenzalida
+and grew into its own font: new spacing and kerning, true italics, small capitals,
+hand-drawn punctuation, Greek, and a full set of maths symbols with its own maths font, Piuma Math.
+
+It comes in 11 weights, from Thin to Black, each with an italic.
+The package \texttt{piuma} sets it up for LuaLaTeX and XeLaTeX, text and maths.
+
+\section*{Installation}
+Piuma is part of TeX Live and MiKTeX: if your distribution is up to date, there is nothing to do.
+
+To install it by hand, download \texttt{piuma.zip} from the
+\href{https://github.com/Crisis82/piuma/releases/latest}{latest release} and copy
+\begin{itemize}
+  \item the \texttt{.otf} files to \texttt{\string~/texmf/fonts/opentype/piuma/},
+  \item \texttt{piuma.sty} to \texttt{\string~/texmf/tex/latex/piuma/},
+\end{itemize}
+then run \texttt{luaotfload-tool --update} once.
+
+\section*{Usage}
+\begin{verbatim}
+\usepackage{piuma}
+\end{verbatim}
+This sets the text in Piuma ExtraLight, bold in Piuma Medium, and the maths in Piuma Math.
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+Option & What it does \\
+\midrule
+\texttt{math=false} & text only, the maths stay as they are \\
+\texttt{path=fonts/} & load the fonts from a folder instead of the installed ones \\
+anything else & passed to \texttt{unicode-math}, e.g.\ \texttt{math-style=ISO} \\
+\bottomrule
+\end{tabular}
+
+Any other weight works through fontspec, for example a heavier text:
+\begin{verbatim}
+\setmainfont{Piuma}[
+  Extension = .otf,      UprightFont = *-Light,  ItalicFont = *-LightItalic,
+  BoldFont  = *-SemiBold, BoldItalicFont = *-SemiBoldItalic]
+\end{verbatim}
+
+\section*{Weights}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Weight & Upright (file) & Italic (file) \\
+\midrule
+100 & Piuma-Thin & Piuma-ThinItalic \\
+150 & Piuma-SemiThin & Piuma-SemiThinItalic \\
+200 & Piuma-ExtraLight & Piuma-ExtraLightItalic \\
+300 & Piuma-Light & Piuma-LightItalic \\
+350 & Piuma-Book & Piuma-BookItalic \\
+400 & Piuma-Regular & Piuma-RegularItalic \\
+500 & Piuma-Medium & Piuma-MediumItalic \\
+600 & Piuma-SemiBold & Piuma-SemiBoldItalic \\
+700 & Piuma-Bold & Piuma-BoldItalic \\
+800 & Piuma-ExtraBold & Piuma-ExtraBoldItalic \\
+900 & Piuma-Black & Piuma-BlackItalic \\
+\bottomrule
+\end{tabular}
+
+\section*{Text}
+\textit{Italics are real italics,} not slanted uprights.
+\textsc{Small capitals} work with \verb|\textsc|, accents included: \textsc{Città, Façade}.
+Fractions come with \verb|\addfontfeatures{Fractions=On}|: {\addfontfeatures{Fractions=On}1/2, 3/4, 15/16}.
+Brackets and dashes move up next to capitals on their own: (HELLO) – [WORLD].
+There are no ligatures, so text copied from a PDF is always the text you wrote.
+
+\section*{Maths}
+\[
+  \int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2},
+  \qquad
+  \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6},
+  \qquad
+  \forall\, \varepsilon > 0 \;\; \exists\, \delta > 0 : \lvert x - y \rvert < \delta \Rightarrow \lvert f(x) - f(y) \rvert < \varepsilon
+\]
+Letters follow the TeX convention: italic Latin and lowercase Greek, upright capital Greek.
+Piuma Math has \verb|\mathbf|, \verb|\mathit|, \verb|\mathsf|, \verb|\mathbb| ($\mathbb{N}\,\mathbb{Z}\,\mathbb{Q}\,\mathbb{R}\,\mathbb{C}$)
+and \verb|\mathcal| ($\mathcal{A}\,\mathcal{B}\,\mathcal{F}\,\mathcal{L}$; \verb|\mathscr| gives the same letters).
+\verb|\boldmath| uses Piuma Math Medium.
+\verb|\emptyset| is the tall slashed zero ($\emptyset$), \verb|\varnothing| the round one ($\varnothing$).
+\verb|\mathfrak| is not included.
+
+\section*{License}
+The fonts are released under the SIL Open Font License 1.1: you can use, share and modify them freely,
+also in commercial work; modified versions must stay under the same license.
+The package \texttt{piuma.sty} is released under the LaTeX Project Public License 1.3c.
+Piuma is a modified version of Outfit, \copyright~2021 The Outfit Project Authors.
+
+\end{document}
